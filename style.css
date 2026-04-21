@@ -1,0 +1,449 @@
+/* ============================================================
+   FLOWER GIFT — CINEMATIC DIGITAL FLOWER EXPERIENCE
+   ============================================================ */
+
+/* ---------- Design Tokens ---------- */
+:root {
+  --blush: #f4cfc6;
+  --rose: #e8a0b4;
+  --deep-rose: #c97191;
+  --cream: #f7e6d2; /* Warmer background for Section 1 */
+  --warm-white: #fdf3e5; /* Warmer background for Section 2 */
+  --gold: #d4a574;
+  --sage: #b5c4a1;
+  --soft-green: #d4dfc7;
+  --petal-pink: #f2d4d7;
+  --lavender: #d8cce5;
+  --peach: #f5d5c8;
+
+  --font-display: 'Cormorant Garamond', 'Georgia', serif;
+  --font-cursive: 'Dancing Script', cursive;
+  --font-body: 'Quicksand', 'Segoe UI', sans-serif;
+}
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--cream);
+  font-family: var(--font-body);
+  color: #5a4040;
+  cursor: default;
+}
+
+body {
+  overflow: hidden;
+}
+
+/* Paper texture overlay */
+.paper-texture {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* ============================================================
+   HERO SECTION — CLOSED ENVELOPE (matching Lovable reference)
+   ============================================================ */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: var(--cream);
+  z-index: 10;
+}
+
+/* Title */
+.hero-title {
+  font-family: var(--font-cursive);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 400;
+  color: var(--deep-rose);
+  letter-spacing: 0.05em;
+  margin-bottom: 60px;
+  opacity: 0;
+  z-index: 2;
+}
+
+.hero-glow {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 160, 180, 0.08) 0%, transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.4; }
+  50% { transform: translate(-50%, -50%) scale(1.15); opacity: 0.8; }
+}
+
+/* Envelope */
+.envelope-wrapper {
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  z-index: 2;
+  opacity: 0;
+}
+
+.envelope-wrapper:hover {
+  transform: scale(1.05);
+}
+
+.envelope-container {
+  position: relative;
+  width: clamp(260px, 40vw, 420px);
+  /* Maintain aspect ratio similar to the images */
+  aspect-ratio: 1 / 1.1; 
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.envelope-img {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 15px 40px rgba(160, 120, 80, 0.3));
+  transition: transform 0.3s ease;
+  pointer-events: none;
+}
+
+.closed-state {
+  z-index: 2;
+  opacity: 1;
+}
+
+.open-state {
+  z-index: 1;
+  opacity: 0;
+}
+
+/* "Tap to open" text */
+.open-text {
+  margin-top: 40px;
+  font-family: var(--font-cursive);
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  font-weight: 400;
+  color: #a09080;
+  letter-spacing: 0.08em;
+  opacity: 0;
+  animation: textFloat 3s ease-in-out infinite;
+  z-index: 2;
+  user-select: none;
+}
+
+@keyframes textFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* Ambient floating particles */
+.hero-petals-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.ambient-dot {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ============================================================
+   FLOWER EXPLOSION LAYER (Canvas-based)
+   ============================================================ */
+.flower-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+/* ============================================================
+   FINAL SECTION — BOUQUET & PINNED NOTE
+   ============================================================ */
+.final-section {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px 80px;
+  z-index: 5;
+  opacity: 0;
+  visibility: hidden;
+  background: var(--warm-white);
+  overflow-y: auto;
+}
+
+.final-bg-gradient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 30%, rgba(232, 160, 180, 0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Container for stacked layout */
+.final-content-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  max-width: 600px;
+  width: 100%;
+  z-index: 2;
+}
+
+/* Bouquet */
+.bouquet-wrapper {
+  position: relative;
+  flex: 0 0 auto;
+  opacity: 0;
+  transform: translateY(40px) scale(0.9);
+}
+
+.bouquet-anim-container {
+  position: relative;
+  display: inline-block;
+  animation: bouquetFloat 5s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.bouquet-img {
+  width: clamp(280px, 50vw, 450px);
+  height: auto;
+  filter: drop-shadow(0 12px 40px rgba(201, 113, 145, 0.2));
+  display: block;
+  border-radius: 12px;
+}
+
+/* Twine thread and label */
+.twine-container {
+  position: absolute;
+  bottom: 12%; /* Starts roughly around the knot of the bouquet */
+  left: 55%; 
+  width: clamp(120px, 20vw, 180px);
+  height: clamp(60px, 12vw, 90px);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.twine-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.twine-text {
+  position: absolute;
+  bottom: -40px;
+  right: -60px;
+  font-family: var(--font-cursive);
+  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+  color: #ba768e;
+  width: max-content;
+  transform: rotate(-6deg);
+  text-shadow: 0 4px 10px rgba(255, 255, 255, 0.9);
+}
+
+@keyframes bouquetFloat {
+  0%, 100% { transform: translateY(0) rotate(-0.5deg); }
+  50% { transform: translateY(-12px) rotate(0.5deg); }
+}
+
+.bouquet-glow {
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  top: -10%;
+  left: -10%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 207, 198, 0.2) 0%, transparent 60%);
+  pointer-events: none;
+  animation: glowPulse 5s ease-in-out infinite;
+}
+
+/* Pinned Note */
+.pinned-note-wrapper {
+  position: relative;
+  max-width: 480px;
+  width: 90%;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* Push pin */
+.push-pin {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+.pin-head {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 8px 8px, #ff6b6b, #c92a2a);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+  position: relative;
+}
+
+.pin-head::after {
+  content: '';
+  position: absolute;
+  width: 3px;
+  height: 10px;
+  background: linear-gradient(to bottom, #999, #666);
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 0 0 1px 1px;
+}
+
+.pin-shadow {
+  position: absolute;
+  width: 16px;
+  height: 6px;
+  background: rgba(0,0,0,0.12);
+  border-radius: 50%;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Note card — looks like a pinned sticky note */
+.pinned-note-card {
+  background: #fffef5;
+  padding: 40px 35px 35px;
+  border-radius: 2px;
+  box-shadow:
+    0 4px 6px rgba(0,0,0,0.06),
+    0 12px 30px rgba(0,0,0,0.08),
+    inset 0 0 60px rgba(255, 250, 230, 0.5);
+  position: relative;
+  animation: noteFloat 6s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+/* Slight fold effect */
+.pinned-note-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, rgba(0,0,0,0.03) 0%, rgba(0,0,0,0.06) 50%, rgba(0,0,0,0.03) 100%);
+}
+
+@keyframes noteFloat {
+  0%, 100% { transform: translateY(0) rotate(-0.3deg); }
+  50% { transform: translateY(-6px) rotate(0.3deg); }
+}
+
+.note-text {
+  font-family: var(--font-display);
+  color: #555;
+  text-align: left;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+.note-text.top-cursive {
+  font-family: var(--font-cursive);
+  font-size: 1.4rem;
+  color: #aeb8c7;
+  transform: rotate(-1.5deg);
+  margin-bottom: 22px;
+}
+
+.note-text.body-text {
+  font-size: 1.1rem;
+  font-style: italic;
+  font-weight: 400;
+  color: #8fa0ba;
+  letter-spacing: 0.02em;
+}
+
+.note-text.bottom-cursive {
+  font-family: var(--font-cursive);
+  font-size: 1.3rem;
+  color: #c97191;
+  text-align: right;
+  margin-top: 25px;
+  margin-bottom: 0;
+}
+
+/* Floating petals in final scene */
+.final-petals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.floating-petal {
+  position: absolute;
+  opacity: 0;
+  will-change: transform, opacity;
+  user-select: none;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 600px) {
+  .hero-title {
+    margin-bottom: 40px;
+  }
+
+  .hero-glow {
+    width: 300px;
+    height: 300px;
+  }
+
+  .pinned-note-card {
+    padding: 30px 24px 28px;
+  }
+
+  .bouquet-img {
+    width: clamp(220px, 70vw, 350px);
+  }
+}

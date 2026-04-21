@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For You ♥</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌸</text></svg>">
+  <meta name="description" content="A special message, wrapped in flowers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Quicksand:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Watercolor paper texture overlay -->
+  <div class="paper-texture"></div>
+
+  <!-- ============ HERO SECTION — CLOSED ENVELOPE ============ -->
+  <section id="hero" class="hero">
+    <div class="hero-glow"></div>
+
+    <!-- Title above envelope -->
+    <h1 id="hero-title" class="hero-title">A Bouquet for You</h1>
+
+    <!-- Floating ambient particles -->
+    <div class="hero-petals-ambient" id="ambient-particles"></div>
+
+    <!-- Envelope container -->
+    <div id="envelope-wrapper" class="envelope-wrapper">
+      <div class="envelope-container">
+
+        <!-- Closed state image -->
+        <img id="envelope-closed" class="envelope-img closed-state" src="envelope-closed-transparent.png" alt="Envelope Closed">
+        <!-- Open state image -->
+        <img id="envelope-open" class="envelope-img open-state" src="envelope-open-transparent.png" alt="Envelope Open">
+      </div>
+    </div>
+
+    <!-- Tap to open text -->
+    <p id="open-text" class="open-text">Tap to open</p>
+  </section>
+
+  <!-- ============ FLOWER EXPLOSION LAYER ============ -->
+  <canvas id="flower-canvas" class="flower-canvas"></canvas>
+
+  <!-- ============ FINAL SECTION — BOUQUET & NOTE ============ -->
+  <section id="final-section" class="final-section">
+    <div class="final-bg-gradient"></div>
+    
+    <div class="final-content-container">
+      <!-- The Bouquet -->
+      <div class="bouquet-wrapper" id="bouquet-wrapper">
+        <div class="bouquet-anim-container" id="bouquet-anim-container">
+          <img class="bouquet-img" src="tulip-bouquet.png" alt="A bouquet of tulip flowers">
+          
+          <!-- Twine string and text pointing to the flowers -->
+          <div class="twine-container">
+            <svg class="twine-svg" viewBox="0 0 150 100" preserveAspectRatio="none">
+              <path d="M 0,0 C 40,90 90,20 145,95" stroke="#ac8c6a" stroke-width="2.5" stroke-dasharray="6,4" fill="none" stroke-linecap="round"/>
+            </svg>
+            <p class="twine-text">I know you love tulip flowers 🌷</p>
+          </div>
+        </div>
+        <div class="bouquet-glow"></div>
+      </div>
+
+      <!-- The Pinned Note -->
+      <div class="pinned-note-wrapper" id="pinned-note-wrapper">
+        <!-- Push pin -->
+        <div class="push-pin">
+          <div class="pin-head"></div>
+          <div class="pin-shadow"></div>
+        </div>
+        
+        <div class="pinned-note-card">
+          <p class="note-text top-cursive">To Rokia ❤️</p>
+          <p class="note-text body-text">
+            Happy that you are back baby girl. I know you are going through a lot these days, but you've got this my love. I am here for you always. I wish I could come and see you, but it's okay. I hope you are doing well.
+            <br><br>
+            After all this time...
+          </p>
+          <p class="note-text bottom-cursive">Always. ♥</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Floating petals in final scene -->
+    <div id="final-petals" class="final-petals"></div>
+  </section>
+
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
